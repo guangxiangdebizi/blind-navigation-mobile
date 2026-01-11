@@ -1,4 +1,4 @@
-name: 构建APK
+name: Build APK
 
 on:
   push:
@@ -10,19 +10,66 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - name: 检出代码
+    - name: Checkout code
       uses: actions/checkout@v4
     
-    - name: 使用Buildozer构建APK
-      uses: ArtemSBulgakov/buildozer-action@v1
-      id: buildozer
+    - name: Set up Python
+      uses: actions/setup-python@v5
       with:
-        command: buildozer android debug
-        workdir: .
-        buildozer_version: stable
+        python-version: '3.10'
     
-    - name: 上传APK
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          git \
+          ffmpeg \
+          libsdl2-dev \
+          libsdl2-image-dev \
+          libsdl2-mixer-dev \
+          libsdl2-ttf-dev \
+          libportmidi-dev \
+          libswscale-dev \
+          libavformat-dev \
+          libavcodec-dev \
+          zlib1g-dev \
+          openjdk-17-jdk \
+          autoconf \
+          libtool \
+          pkg-config \
+          libffi-dev \
+          libltdl-dev
+        
+        python -m pip install --upgrade pip
+        pip install buildozer cython==0.29.36
+    
+    - name: Build APK with Buildozer
+      run: |
+        # 初始化buildozer（如果需要）
+        buildozer android debug 2>&1 | tee build.log || true
+        
+        # 检查是否成功
+        if ls bin/*.apk 1> /dev/null 2>&1; then
+          echo "APK built successfully!"
+          ls -la bin/
+        else
+          echo "Build failed, check logs"
+          tail -100 build.log
+          exit 1
+        fi
+    
+    - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: blind-navigation-apk
+        name: blindnav-debug-apk
         path: bin/*.apk
+        if-no-files-found: warn
+    
+    - name: Upload build log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-log
+        path: build.log
+        if-no-files-found: ignore
