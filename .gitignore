@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+venv312/
+venv_wsl/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Buildozer
+.buildozer/
+bin/
+*.apk
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 数据集（太大）
+datasets/
+calibration_image_sample_data_20x128x128x3_float32.npy*
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+*.bak
+

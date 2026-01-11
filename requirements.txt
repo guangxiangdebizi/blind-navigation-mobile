@@ -1,0 +1,29 @@
+# Kivy移动端盲人导航助手 - 依赖库
+
+# Kivy框架
+kivy==2.3.0
+kivymd==1.1.1
+
+# 图像处理
+pillow==10.1.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# TensorFlow Lite（用于YOLO推理）
+tflite-runtime==2.14.0
+# 如果tflite-runtime不可用，使用完整版TensorFlow
+# tensorflow==2.14.0
+
+# 网络请求（DeepSeek API）
+requests==2.31.0
+
+# Android特性支持
+plyer==2.1.0
+pyjnius==1.5.0
+android==1.0
+
+# 原项目YOLO模型转换（仅开发时需要）
+ultralytics==8.0.0
+
+# 数据库（SQLite内置，无需额外安装）
+

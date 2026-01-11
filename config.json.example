@@ -1,0 +1,12 @@
+{
+  "deepseek_api_key": "你的DeepSeek_API密钥",
+  "app_name": "盲人导航助手",
+  "version": "1.0.0",
+  "settings": {
+    "default_voice_speed": "中等",
+    "default_voice_volume": "中等",
+    "yolo_confidence_threshold": 0.5,
+    "direction_cooldown": 5.0
+  }
+}
+
