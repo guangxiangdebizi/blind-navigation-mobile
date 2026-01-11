@@ -13,60 +13,16 @@ jobs:
     - name: 检出代码
       uses: actions/checkout@v4
     
-    - name: 设置Python 3.12
-      uses: actions/setup-python@v5
+    - name: 使用Buildozer构建APK
+      uses: ArtemSBulgakov/buildozer-action@v1
+      id: buildozer
       with:
-        python-version: '3.12'
-    
-    - name: 安装系统依赖
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y build-essential git ffmpeg \
-          libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
-          libsdl2-ttf-dev libportmidi-dev libswscale-dev \
-          libavformat-dev libavcodec-dev zlib1g-dev \
-          openjdk-17-jdk autoconf libtool pkg-config
-    
-    - name: 设置Java环境变量
-      run: |
-        echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> $GITHUB_ENV
-        echo "/usr/lib/jvm/java-17-openjdk-amd64/bin" >> $GITHUB_PATH
-    
-    - name: 安装Python依赖
-      run: |
-        python -m pip install --upgrade pip
-        pip install buildozer cython==0.29.33
-        pip install ultralytics tensorflow opencv-python-headless
-    
-    - name: 复制YOLO模型
-      run: |
-        mkdir -p assets
-        # 如果best.onnx已经在项目中，直接复制
-        if [ -f "../blind_navigation/yolo/best.onnx" ]; then
-          cp ../blind_navigation/yolo/best.onnx assets/yolo_model.onnx
-        elif [ -f "best.onnx" ]; then
-          cp best.onnx assets/yolo_model.onnx
-        else
-          echo "Warning: YOLO model not found"
-        fi
-    
-    - name: 构建APK
-      run: |
-        # 赋予执行权限
-        chmod +x buildozer.spec || true
-        
-        # 构建debug版本
-        yes | buildozer android debug || buildozer android debug
+        command: buildozer android debug
+        workdir: .
+        buildozer_version: stable
     
     - name: 上传APK
       uses: actions/upload-artifact@v4
       with:
-        name: blind-navigation-debug
+        name: blind-navigation-apk
         path: bin/*.apk
-        if-no-files-found: error
-    
-    - name: 显示构建信息
-      run: |
-        echo "APK构建完成！"
-        ls -lh bin/*.apk || echo "未找到APK文件"
-
